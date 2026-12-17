@@ -1,0 +1,21 @@
+cached [
+  '/',
+  '/index.html',
+  '/mobile-index.html',
+  '/manifest.webmanifest',
+  '/icon.svg',
+  '/native-bridge.js',
+  '/nobitex-account.js',
+  '/vendor-lightweight-charts.js',
+  '/trading-session-core.js',
+  '/app.js',
+  '/pwa-register.js',
+  '/VERSION.txt'
+]
+offline: version, mobile, API, script [
+  [ 200, '7.9.12' ],
+  [ 200, '<!DOCTYPE ' ],
+  'network error',
+  [ 200, '(function(' ]
+]
+errors []

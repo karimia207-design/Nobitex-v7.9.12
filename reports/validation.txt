@@ -1,0 +1,30 @@
+
+> nobitex-scanner-android@7.9.12 validate
+> node scripts/validate-release.mjs && node scripts/test-indicators.mjs && node scripts/test-indicator-reference-vectors.mjs && node scripts/test-opportunity-engine.mjs && node scripts/test-legacy-discovery.mjs && node scripts/test-opportunity-history.mjs && node scripts/test-surveillance-engine.mjs && node scripts/test-market-coverage.mjs && node scripts/test-monitor-lifecycle.mjs && node scripts/test-candle-refresh-schedule.mjs && node scripts/test-trading-session.mjs && node scripts/test-opportunity-proximity.mjs && node scripts/test-signal-filter.mjs && node scripts/test-ui-regressions.mjs && node scripts/test-home-categories.mjs && node scripts/test-entry-persistence.mjs
+
+web/index.html: CSP, external scripts, unique DOM IDs, collapsed monitor, portfolio backtest panel and table structure verified
+web/mobile-index.html: CSP, external scripts, unique DOM IDs, collapsed monitor, portfolio backtest panel and table structure verified
+v7.9.12 release checks passed: full active-USDT universe, rotating scan tiers, prioritized live candle coverage, observation/entry separation, strict execution gates, risk snapshots, backtest, watchlist, session workflow, native bridge and UI.
+Indicator formula parity passed: 13 series checked (internal reference, deterministic synthetic data).
+Backtest metrics unit check passed: Win Rate, Profit Factor, Maximum Drawdown, Expectancy and net P/L.
+Risk model unit check passed: exit half-spread increases net stop risk and reduces stop proceeds.
+Backtest stop-fill checks passed: gap-through stop fills at open; intrabar touch fills at stop.
+Multi-symbol portfolio aggregation unit check passed: concurrency cap and shared equity risk budget.
+Empty-sample metrics, same-bar exits and next-bar capacity passed.
+Ready-gate hysteresis check passed: distinct fresh quotes, six-second confirmation and candle-frame reset.
+External TA-Lib reference vectors passed: 4 RSI boundary cases (https://github.com/TA-Lib/ta-lib/blob/main/src/ta_func/ta_RSI.c).
+Multi-strategy discovery checks passed: trend, pullback, range, breakout, observation-only forming candidate without risk, score components and mandatory-data rejection.
+Legacy discovery compatibility checks passed: v4 40/60 primary and reversal discovery recovered; invalid data and weak 4h regime remain excluded.
+Daily opportunity history checks passed: only confirmed triggers counted, duplicate candle suppressed, Tehran day key validated.
+Surveillance/entry separation checks passed: economic/risk gates do not block observation; stale, incoherent, closed-market and unhealthy-market candidates remain excluded.
+Market coverage checks passed: 237-market universe, 187-symbol dynamic rotation, 440-channel headroom, live quote/candle recalculation, and strategy-independent risk gates.
+Monitor lifecycle checks passed: ineligible release, queued/active states, tradeability ranking and starvation-resistant oldest-first ordering.
+Candle refresh schedule checks passed: close-aware 1H/4H refresh, no repeated post-close polling, Tehran :30 phase aggregation, frameDue integration and unchanged strict Snapshot coherence.
+Trading-session v7.9.12 checks passed: surveillance selection is separate from execution authorization; 15/30/45/60 minute timeboxes, 12-default/15-max capacity, 70/30 rotation, two-session cooldown priority, strong-repeat exception and trigger diagnostics.
+Opportunity proximity checks passed: strict near-entry, display-only marginal support/cost candidates, fresh candles and strict spread/volume/RR/structure exclusions.
+Signal-filter checks passed: execution-authorized waiting, display-only near candidates, confirmed entry and legacy MTF separation.
+UI regression checks passed: coin detail modal opens, timeframe details render, settings persist, and Android update version is monotonic.
+web/index.html: 4 collapsed categories, key DOM IDs, header tools and responsive layout passed
+web/mobile-index.html: 4 collapsed categories, key DOM IDs, header tools and responsive layout passed
+Home category UI regression tests passed.
+Retest window, direct breakout, RR, volume, live persistence, invalidation, filter and session guards passed.
